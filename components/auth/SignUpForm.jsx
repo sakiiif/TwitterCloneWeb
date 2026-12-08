@@ -19,7 +19,7 @@ export default function SignUpForm() {
   } = useForm({
     resolver: zodResolver(signUpSchema),
     mode: "onTouched",
-    defaultValues: { name: "", username: "", email: "", password: "", confirmPassword: "" },
+    defaultValues: { firstName: "", lastName: "", username: "", email: "", password: "", confirmPassword: "" },
   });
 
   // live value -> drives the green ✓ checklist under the password field
@@ -42,12 +42,19 @@ export default function SignUpForm() {
       <FormMessage>{errors.root?.message}</FormMessage>
 
       <TextField
-        id="name"
-        label="Name"
-        placeholder="Your full name"
-        autoComplete="name"
-        error={errors.name}
-        {...register("name")}
+        id="firstName"
+        label="First Name"
+        placeholder="First Name"
+        autoComplete="given-name"
+        error={errors.firstName}
+        {...register("firstName")}
+      />
+      <TextField
+        id="lastName"
+        label="Last name"
+        autoComplete="family-name"
+        error={errors.lastName}
+        {...register("lastName")}
       />
       <TextField
         id="username"
